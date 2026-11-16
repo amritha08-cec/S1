@@ -1,0 +1,9 @@
+#include<stdio.h>
+int main()
+{
+int arr[10],s,a,b;
+printf("enter two number:");
+s=a+b;
+scanf("%d",&s);
+return 0;
+}
