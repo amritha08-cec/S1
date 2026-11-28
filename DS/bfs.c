@@ -1,5 +1,5 @@
 #include<stdio.h>
-#include<stdio.h>
+#include<stdlib.h>
 int queue[100],front=-1,rear=-1;
 int visited[100];
 void enqueue(int value){
