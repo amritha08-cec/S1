@@ -1,26 +1,43 @@
+
 class bank:
-    def __init__(self,accno,name,type,balance):
-        self.accno=accno
-        self.name=name
-        self.type=type
-        self.balance=balance
-    def deposit(self,amount):
-        self.balance+=amount
-        print("Deposited amount: ",amount)
-    def withdraw(self,amount):
-        if amount<=self.balance:
-            self.balance-=amount
-            print("Withrawn amount: ",amount)
+    def __init__(self, account, name, accounttype, balance):
+
+        self.account = account
+        self.name = name
+        self.accounttype = accounttype
+        self.balance = balance
+
+    def deposit(self, amount):
+        self.balance += amount
+        print("Deposit:", amount)
+
+    def withdraw(self, amount):
+        if amount <= self.balance:
+            self.balance -= amount
+            print("Withdraw:", amount)
         else:
-            print("Insufficient amount")
+            print("Insufficient balance")
+
     def display(self):
-        print("Account number: ",self.accno)
-        print("Name: ",self.name)
-        print("Account type: ",self.type)
-        print("Balance: ",self.balance)
-b=bank(101,"Anu","Savings",5000)
+        print("Account no:", self.account)
+        print("Name:", self.name)
+        print("Account type:", self.accounttype)
+        print("Balance:", self.balance)
+
+
+account = int(input("Enter account number: "))
+name = input("Enter name: ")
+accounttype = input("Enter account type: ")
+balance = float(input("Enter balance: "))
+
+b = bank(account, name, accounttype, balance)
+
 b.display()
-b.deposit(1000)
-b.withdraw(500)
-print()
-b.display()
+
+amount = float(input("Enter deposit: "))
+b.deposit(amount)
+
+amount = float(input("Enter withdrawal: "))
+b.withdraw(amount)
+
+print("Final balance:", b.balance)
